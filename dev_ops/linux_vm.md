@@ -433,7 +433,7 @@ scp -i ~/.ssh/id_rsa_...... -P 23 user@server:/path/to/remotefile.zip /Local/Tar
 
 ```
 Multi ssh for diffrent project
-ssh-keygen -t rsa -b 4096 -C "bamboo@gmail.com"
+ssh-keygen -t ed25519 -C "xxx@gmail.com"
 /root/.ssh/id_rsa_<app_name>
 cat ~/.ssh/id_rsa_<app_name>.pub
 
