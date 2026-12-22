@@ -63,46 +63,17 @@ sudo chmod g+s /workspace # 👉 Khi devuser tạo file mới: file tự động
 ```
 
 ```
-Có, có hai cách. Cách bạn chọn tùy mức độ bảo mật muốn có.
+Cho user dùng sudo không cần mật khẩu
 
-Cách 1: Cho user dùng sudo không cần mật khẩu
-
-Thay tenuser bằng tên user thật của bạn:
-
-bash
 echo 'tenuser ALL=(ALL) NOPASSWD:ALL' | sudo tee /etc/sudoers.d/tenuser-nopasswd
 sudo chmod 440 /etc/sudoers.d/tenuser-nopasswd
 sudo visudo -c
-
 Lệnh visudo -c phải báo parsed OK. Sau đó mở terminal mới và thử sudo whoami, kết quả phải là root mà không hỏi mật khẩu.
-
 Đánh đổi: ai lấy được private key của bạn thì có quyền root luôn, không cần biết mật khẩu nữa. Vì bạn đã tắt đăng nhập bằng mật khẩu, key là thứ cần bảo vệ kỹ nhất. Nếu key có passphrase thì rủi ro giảm đáng kể.
 
-Cách 2: Kéo dài thời gian nhớ mật khẩu sudo
-
-Nếu không muốn bỏ hẳn yêu cầu mật khẩu, bạn có thể tăng thời gian sudo nhớ xác thực:
-
-bash
-echo 'Defaults:tenuser timestamp_timeout=240' | sudo tee /etc/sudoers.d/tenuser-timeout
-sudo chmod 440 /etc/sudoers.d/tenuser-timeout
-sudo visudo -c
-
-Sau khi nhập mật khẩu một lần, sudo sẽ nhớ trong 240 phút. Lưu ý là thời gian này tính theo từng terminal, nên mỗi phiên SSH mới vẫn phải nhập lại một lần.
-
-Nên thêm user vào group docker
-
-Nếu bạn chạy Docker hoặc Coolify dùng user này, thêm vào group docker để không cần sudo cho lệnh docker:
-
-bash
+Nên thêm user vào group docker. Nếu bạn chạy Docker hoặc Coolify dùng user này, thêm vào group docker để không cần sudo cho lệnh docker:
 sudo usermod -aG docker tenuser
-
 Sau đó đăng xuất và đăng nhập lại. Cần biết là thành viên group docker cũng có quyền tương đương root trên máy, nên chỉ nên làm với user bạn thật sự tin.
-
-Gợi ý
-
-Với VPS dùng key-only và key có passphrase, Cách 1 là lựa chọn phổ biến và thường được chấp nhận. Nếu key của bạn không có passphrase hoặc bạn dùng key trên nhiều máy, nên chọn Cách 2.
-
-Trước khi đóng phiên SSH hiện tại, luôn mở một terminal mới để thử sudo và docker ps cho chắc.
 ```
 
 - Update security
